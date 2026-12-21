@@ -38,7 +38,7 @@ ID numbers are the weakest field type even on clean pages (94.2%), mostly `0` re
 
 **What this means for Phase 2:** fix page orientation before OCR, and expect OCR to glue labels to values (`number:PL-5730-697129`). Grounding must allow for both.
 
-**Files changed:** `pyproject.toml`, `uv.lock`, `.python-version`, `.github/workflows/ci.yml`, `.gitignore`, `CLAUDE.md` (commands), `THIRD_PARTY_NOTICES.md`, `LICENSES/`, all three `pyproject.toml` files under `packages/` and `evals/`, `packet_verifier/schemas.py`, `packet_verifier/domains/tow_claim.py`, `packet_verifier/render.py`, `packet_verifier/ocr.py`, everything in `evals/synthetic_packets/`, `evals/results/ocr_recall.json`, `tests/`, and `docs/PLAN.md`, `docs/decisions.md` (D-009 to D-011), `docs/REUSE_PLAN.md`.
+**Files changed:** `pyproject.toml`, `uv.lock`, `.python-version`, `.github/workflows/ci.yml`, `.gitignore`, `codeplan.md` (commands), `THIRD_PARTY_NOTICES.md`, `LICENSES/`, all three `pyproject.toml` files under `packages/` and `evals/`, `packet_verifier/schemas.py`, `packet_verifier/domains/tow_claim.py`, `packet_verifier/render.py`, `packet_verifier/ocr.py`, everything in `evals/synthetic_packets/`, `evals/results/ocr_recall.json`, `tests/`, and `docs/PLAN.md`, `docs/decisions.md` (D-009 to D-011), `docs/REUSE_PLAN.md`.
 
 **Tests:** `uv run pytest -q`: 111 passed. `uv run ruff check .` and `uv run ruff format --check .`: clean.
 
@@ -65,7 +65,7 @@ No seed is shared between splits, and the benchmark shares no template family wi
 
 ### 2026-12-21: Project setup and design review
 **Built:** folder layout, planning docs, schema contracts. No application code.
-**Files changed:** `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/PLAN.md`, `docs/decisions.md`, `docs/SESSION_LOG.md`, `docs/REVIEW.md`, `docs/PACKET_VERIFIER.md` (RVL-CDIP line), both `schemas.py` files, `evals/synthetic_packets/ground_truth.py`.
+**Files changed:** `codeplan.md`, `docs/ARCHITECTURE.md`, `docs/PLAN.md`, `docs/decisions.md`, `docs/SESSION_LOG.md`, `docs/REVIEW.md`, `docs/PACKET_VERIFIER.md` (RVL-CDIP line), both `schemas.py` files, `evals/synthetic_packets/ground_truth.py`.
 **Also:** compressed `docs/PLAN.md` into a sprint ending Dec 31 (D-007); chose open-source building blocks and CORD as a real-world test (D-008).
 **Tests:** temporary schema checks only. The project has no test suite yet.
 **Three things I should be able to explain:**
