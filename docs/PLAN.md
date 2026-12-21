@@ -41,12 +41,14 @@ Report the two sets of numbers side by side, never averaged together.
 - **Done when:** boxes on 20 degraded packets line up by eye and by test, and OCR recall is measured on clean and degraded pages.
 
 ## Phase 2: Page sorter, extraction, rules (Days 3–4, Dec 23–24)
-- [ ] `train_sorter.py`: one Colab-ready script, one backbone (`timm` EfficientNet-B0), for page type and document starts. Outputs `.safetensors` weights and `telemetry.json`.
-- [ ] Compare it with an "always guess the most common type" baseline.
+- [x] `train_sorter.py`: one Colab-ready script, one backbone (`timm` EfficientNet-B0), for page type and document starts. Outputs `.safetensors` weights and `telemetry.json`.
+- [x] Compare it with an "always guess the most common type" baseline (built into the report card).
+- [ ] **Run the training on Colab** (`docs/COLAB_PAGE_SORTER.md`) and commit the report card.
+- [x] Pre-flight: blur score, skew levelling and quarter-turn correction, with boxes mapped back to the received page (D-012).
 - [ ] Claude extraction with OCR word IDs, plus the second pass. Save every raw response.
-- [ ] Keep tow-specific fields and rules in a `DomainSpec` and rule pack, not in the pipeline.
-- [ ] Rule checks: totals, dates, required signatures, formats, VIN matches across documents.
-- [ ] Rules return `not_checked` when data is missing. Normalise dates, names and IDs before comparing.
+- [x] Keep tow-specific fields and rules in a `DomainSpec` and rule pack, not in the pipeline.
+- [x] Rule checks: totals, dates, required signatures, formats, VIN matches across documents.
+- [x] Rules return `not_checked` when data is missing. Normalise dates, names and IDs before comparing.
 - [ ] Crop check: Haiku re-reads a zoomed crop of each value's box.
 - [ ] Try 5 packets first and measure the real cost per packet, with and without the crop check.
 - [ ] **By the end of Dec 24:** submit the calibrator packets through the Batch API. Phase 3 cannot start without them.
