@@ -1,4 +1,4 @@
-# CLAUDE.md — Packet Verifier & Agent Firewall
+# codeplan.md — Packet Verifier & Agent Firewall
 
 ## Project Mission
 Build a two-part trust and control layer for document-driven AI agents:
@@ -30,7 +30,7 @@ Build a two-part trust and control layer for document-driven AI agents:
 8. **No Fake Benchmarks**: Never fabricate metrics or mock out security checks to make tests pass. Never train on benchmark packets.
 9. **Synthetic Data Only**: Never commit or send real customer documents to an API. Fake IDs must be visibly marked SAMPLE and must not copy a real state's design.
 
-## Workflow Protocol for Claude Code
+## Workflow Protocol
 - **Plan Before Coding**: Before any milestone in `docs/PLAN.md`, give a concise 5-bullet plan listing files to touch and wait for approval.
 - **Test-First Bug & Security Fixes**: Write a failing `pytest` test first, then implement until green.
 - **Verify Every Turn**: Run `pytest -q` and `ruff check .` before declaring any task finished.

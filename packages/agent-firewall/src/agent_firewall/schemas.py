@@ -1,4 +1,4 @@
-"""Agent Firewall contract. Change only with explicit approval (see CLAUDE.md)."""
+"""Agent Firewall contract. Change only with explicit approval (see codeplan.md)."""
 
 from __future__ import annotations
 

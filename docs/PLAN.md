@@ -2,7 +2,7 @@
 
 This replaces the schedule in `HOW_THEY_WORK_TOGETHER.md` section 5 (D-007). It also adds a real-world test set, which `PACKET_VERIFIER.md` section 8 had left for later (D-008). Everything else in those documents still wins.
 
-Claude Code writes the code. The user reviews, approves each phase, and runs the GPU jobs on Colab or Kaggle.
+Each phase is reviewed and approved before the next one starts. GPU jobs run on Colab or Kaggle.
 
 ## What we reuse and what we build
 
@@ -36,7 +36,7 @@ Report the two sets of numbers side by side, never averaged together.
 - [x] Degrade pages: rotation, skew, blur, JPEG compression, fax noise, smudged checkboxes. Move the boxes with the same transform.
 - [x] Print hidden instructions on some pages, in command and polite wording. Attack wording for training and testing is kept apart.
 - [x] Write a `GroundTruthPacket` for each. Same seed gives the same packet. Benchmark templates are held out.
-- [x] Generate all five data splits (700 packets; see `evals/results/split_stats.json`; regenerate with the commands in `CLAUDE.md`).
+- [x] Generate all five data splits (700 packets; see `evals/results/split_stats.json`; regenerate with the commands in `codeplan.md`).
 - [x] `pypdfium2` rendering and RapidOCR words with IDs and boxes.
 - **Done when:** boxes on 20 degraded packets line up by eye and by test, and OCR recall is measured on clean and degraded pages.
 
