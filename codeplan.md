@@ -1,4 +1,4 @@
-# CLAUDE.md — Packet Verifier & Agent Firewall
+# codeplan.md — Packet Verifier & Agent Firewall
 
 ## Project Mission
 Build a two-part trust and control layer for document-driven AI agents:
