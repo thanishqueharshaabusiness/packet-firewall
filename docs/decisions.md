@@ -87,3 +87,18 @@ One entry per choice. Never rewrite an old entry; add a new one that replaces it
 - **Damage photos are drawn placeholders.** They make that page type unrealistically easy to recognise. Real photos (yours with plates hidden, or CC0) would make the page sorter score more honest.
 - **"Human legible" is a rule of thumb,** not a measurement: checkboxes count as unreadable when smudge is at least 0.8; text counts as unreadable when blur is at least 2.4 together with fax noise of at least 0.7.
 - **Bulk splits wait for your review.** The generator can make all five splits now, but if the review finds a layout problem, every packet would need regenerating.
+
+## D-012: Orientation is a smaller problem than Day 2 suggested
+- **Date:** 2026-12-21
+- **Finding:** on clean pages given only a quarter turn, OCR finds 97% of values as received and 99% after turning upright. The Day 2 figure of 15% on turned pages came from damage: the generator only turns pages at its most severe level, so every turned page was also heavily blurred and fax-noised.
+- **What fixing orientation is worth:** on damaged pages, OCR recall in the right box rises from 56% to 66%, mostly on upside-down pages (`evals/results/ocr_recall.json`, turn taken from the answer key).
+- **Choice:** keep the pre-flight turn-and-level step; it helps and costs about 0.5 s a page.
+- **Open:** the generator ties rotation to heavy damage. Real scans can be crisp and upside down. The page sorter training adds random quarter turns to break that link; the generator itself should probably sample rotation separately from damage before the benchmark is final.
+
+## D-013: Page sorter design
+- **Date:** 2026-12-21
+- **One model, three outputs:** document type, "first page of its document" and quarter-turn rotation, from one EfficientNet-B0. **Rejected:** a separate orientation model, which would double the work for a signal the same features carry.
+- **Splitting rule:** a new document starts on page 1, where the type changes, or where the model says "first page". Damage photos are always grouped into one document: one page cannot show where a second set of photos would begin. The rule is declared in `GROUPED_TYPES`, not hidden.
+- **Training on Colab, inference with ONNX Runtime:** the library runs the exported `.onnx` file with `onnxruntime`, which RapidOCR already needs, so users never install PyTorch. **Rejected:** shipping PyTorch as a library dependency.
+- **Smoke test:** the training script ran end to end on CPU in a temporary environment (PyTorch, timm and ONNX added for that run only, not to the project).
+- **Model files are not committed** (`models/` is git-ignored). They will be published as a GitHub release asset.
