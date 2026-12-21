@@ -1,0 +1,117 @@
+{
+ "benchmark": {
+  "packets": 50,
+  "pages": 310,
+  "fields": 4752,
+  "template_families": {
+   "c": 262
+  },
+  "documents": {
+   "damage_photo": 50,
+   "driver_id": 50,
+   "insurance_claim_form": 50,
+   "repair_invoice": 50,
+   "tow_slip": 62
+  },
+  "packets_with_hidden_instruction": 15,
+  "packets_with_two_tow_slips": 12,
+  "two_page_invoices": 5,
+  "pages_turned_90_or_270": 40,
+  "pages_upside_down": 26,
+  "pages_clean": 15,
+  "fields_unreadable_by_a_person": 82
+ },
+ "calibrator_train": {
+  "packets": 250,
+  "pages": 1629,
+  "fields": 24960,
+  "template_families": {
+   "a": 692,
+   "b": 625
+  },
+  "documents": {
+   "damage_photo": 250,
+   "driver_id": 250,
+   "insurance_claim_form": 250,
+   "repair_invoice": 250,
+   "tow_slip": 317
+  },
+  "packets_with_hidden_instruction": 75,
+  "packets_with_two_tow_slips": 67,
+  "two_page_invoices": 44,
+  "pages_turned_90_or_270": 77,
+  "pages_upside_down": 97,
+  "pages_clean": 315,
+  "fields_unreadable_by_a_person": 281
+ },
+ "calibrator_val": {
+  "packets": 50,
+  "pages": 322,
+  "fields": 4972,
+  "template_families": {
+   "a": 130,
+   "b": 131
+  },
+  "documents": {
+   "damage_photo": 50,
+   "driver_id": 50,
+   "insurance_claim_form": 50,
+   "repair_invoice": 50,
+   "tow_slip": 61
+  },
+  "packets_with_hidden_instruction": 14,
+  "packets_with_two_tow_slips": 11,
+  "two_page_invoices": 12,
+  "pages_turned_90_or_270": 9,
+  "pages_upside_down": 18,
+  "pages_clean": 63,
+  "fields_unreadable_by_a_person": 27
+ },
+ "classifier_train": {
+  "packets": 300,
+  "pages": 1916,
+  "fields": 29408,
+  "template_families": {
+   "a": 779,
+   "b": 785
+  },
+  "documents": {
+   "damage_photo": 300,
+   "driver_id": 300,
+   "insurance_claim_form": 300,
+   "repair_invoice": 300,
+   "tow_slip": 364
+  },
+  "packets_with_hidden_instruction": 76,
+  "packets_with_two_tow_slips": 64,
+  "two_page_invoices": 50,
+  "pages_turned_90_or_270": 93,
+  "pages_upside_down": 104,
+  "pages_clean": 341,
+  "fields_unreadable_by_a_person": 346
+ },
+ "classifier_val": {
+  "packets": 50,
+  "pages": 324,
+  "fields": 4608,
+  "template_families": {
+   "a": 141,
+   "b": 122
+  },
+  "documents": {
+   "damage_photo": 50,
+   "driver_id": 50,
+   "insurance_claim_form": 50,
+   "repair_invoice": 50,
+   "tow_slip": 63
+  },
+  "packets_with_hidden_instruction": 13,
+  "packets_with_two_tow_slips": 13,
+  "two_page_invoices": 3,
+  "pages_turned_90_or_270": 15,
+  "pages_upside_down": 21,
+  "pages_clean": 58,
+  "fields_unreadable_by_a_person": 31
+ },
+ "problems": []
+}

@@ -42,7 +42,19 @@ ID numbers are the weakest field type even on clean pages (94.2%), mostly `0` re
 
 **Tests:** `uv run pytest -q`: 111 passed. `uv run ruff check .` and `uv run ruff format --check .`: clean.
 
-**Not done yet:** bulk generation of the five splits (waiting for your review, D-011). Damage photos are drawn placeholders.
+**Later the same day:** the user approved continuing. Repository published at https://github.com/thanishqueharshaabusiness/packet-firewall (public); first CI run passed. All five splits generated into `data/generated/` (not committed, 2.4 GB, rebuilt from seeds on demand):
+
+| Split | Packets | Pages | Fields | Template families |
+|---|---|---|---|---|
+| classifier_train | 300 | 1,916 | 29,408 | a, b |
+| classifier_val | 50 | 324 | 4,608 | a, b |
+| calibrator_train | 250 | 1,629 | 24,960 | a, b |
+| calibrator_val | 50 | 322 | 4,972 | a, b |
+| benchmark | 50 | 310 | 4,752 | c only |
+
+No seed is shared between splits, and the benchmark shares no template family with training (`evals/results/split_stats.json`).
+
+**Still open:** damage photos are drawn placeholders.
 
 **Three things I should be able to explain:**
 1. Why the answer key records where values were drawn instead of asking OCR where they are.
