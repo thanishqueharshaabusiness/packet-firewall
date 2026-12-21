@@ -15,6 +15,27 @@ Newest entry first. Every session ends with one.
 
 ---
 
+### 2026-12-21: Phase 2, free local steps (rule checks, pre-flight, page sorter)
+**Built:**
+- **Rule checks** (PR #3): normalizers for money, dates, names, IDs and VIN check digits; a rule engine whose results attach to every field a rule looked at; and the tow claim rule pack (line math, subtotal, totals, tow fees, date order, licence validity, VIN check digit, cross-document matches, signatures, ID formats). Missing data gives `not_checked`, never `passed`.
+- **Pre-flight** (PR #4): blur score, skew levelling, quarter-turn correction, and `to_original()` to map upright boxes back to the received page. `read_page()` runs OCR upright.
+- **Page sorter** (this PR): shared image preparation, ONNX inference, bundle splitting, a Colab training script with baselines in its report card, and a Colab guide. Smoke-tested end to end on CPU.
+
+**Measured:** turning damaged pages upright raises OCR recall from 56% to 66% (in the right box). On clean pages a quarter turn alone barely matters (97% vs 99%). This corrects the Day 2 conclusion (D-012); the README was corrected too.
+
+**Files changed:** `packet_verifier/rules/` (new), `packet_verifier/domains/tow_claim_rules.py`, `packet_verifier/preflight.py`, `packet_verifier/ocr.py`, `packet_verifier/page_sorter.py`, `evals/training/train_sorter.py`, `evals/synthetic_packets/ocr_recall.py`, `evals/results/ocr_recall.json`, `docs/COLAB_PAGE_SORTER.md`, `docs/decisions.md` (D-012, D-013), `docs/PLAN.md`, `README.md`, `.gitignore`, and tests for each.
+
+**Tests:** 227 passing; ruff clean.
+
+**Waiting on you:** run the page sorter training on Colab (about 25 minutes) and bring back the zip.
+
+**Three things I should be able to explain:**
+1. Why a rule that cannot run must say `not_checked` instead of `passed`, and how the subtotal rule catches a dropped table row.
+2. How a box found on the upright page is mapped back to the page as it was received.
+3. Why the Day 2 "15% on turned pages" was really a damage effect, and how the turn-only control proved it.
+
+---
+
 ### 2026-12-21: Days 1–2, workspace, packet generator and OCR
 **Built:**
 - `uv` workspace on Python 3.12 with three members (`packet-verifier`, `agent-firewall`, `packet-evals`), a lockfile, ruff, pytest and a CI workflow. Git repository created; nothing committed.
