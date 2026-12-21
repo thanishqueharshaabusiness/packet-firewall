@@ -1,0 +1,85 @@
+{
+ "what": "RapidOCR 3.x word boxes on synthetic tow claim pages (calibrator_val split)",
+ "packets": 6,
+ "seconds": 55,
+ "clean_run": {
+  "false": {
+   "fields": 535,
+   "in_box": 0.991,
+   "on_page": 0.993
+  }
+ },
+ "damaged_run": {
+  "true": {
+   "fields": 535,
+   "in_box": 0.693,
+   "on_page": 0.789
+  }
+ },
+ "damaged_by_group": {
+  "heavy damage, upright": {
+   "fields": 179,
+   "in_box": 0.899,
+   "on_page": 0.916
+  },
+  "light damage, upright": {
+   "fields": 150,
+   "in_box": 1.0,
+   "on_page": 1.0
+  },
+  "turned 90/270": {
+   "fields": 72,
+   "in_box": 0.153,
+   "on_page": 0.333
+  },
+  "upside down": {
+   "fields": 134,
+   "in_box": 0.366,
+   "on_page": 0.627
+  }
+ },
+ "damaged_by_field_type": {
+  "date": {
+   "fields": 43,
+   "in_box": 0.907,
+   "on_page": 0.907
+  },
+  "id_number": {
+   "fields": 69,
+   "in_box": 0.826,
+   "on_page": 0.826
+  },
+  "money": {
+   "fields": 199,
+   "in_box": 0.673,
+   "on_page": 0.714
+  },
+  "text": {
+   "fields": 224,
+   "in_box": 0.629,
+   "on_page": 0.821
+  }
+ },
+ "clean_by_field_type": {
+  "date": {
+   "fields": 43,
+   "in_box": 1.0,
+   "on_page": 1.0
+  },
+  "id_number": {
+   "fields": 69,
+   "in_box": 0.942,
+   "on_page": 0.942
+  },
+  "money": {
+   "fields": 199,
+   "in_box": 1.0,
+   "on_page": 1.0
+  },
+  "text": {
+   "fields": 224,
+   "in_box": 0.996,
+   "on_page": 1.0
+  }
+ }
+}

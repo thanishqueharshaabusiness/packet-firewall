@@ -1,0 +1,27 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+.venv/
+
+# Node
+node_modules/
+
+# Model weights
+*.pt
+*.pth
+*.safetensors
+
+# Bulk synthetic packets
+data/generated/
+
+# Downloaded third-party datasets
+data/external/
+
+# Do not ignore PDFs or images globally:
+# tests/fixtures/ and evals/benchmark/ must stay committed.
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
