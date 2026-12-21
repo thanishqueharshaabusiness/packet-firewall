@@ -25,3 +25,6 @@ data/external/
 # Tool caches
 .pytest_cache/
 .ruff_cache/
+
+# Trained model files (published as release assets, not committed)
+models/
