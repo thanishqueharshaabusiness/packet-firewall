@@ -29,11 +29,14 @@ About 25 minutes on a free T4 GPU: 10 to rebuild the training pages from their s
 ```
 
 ```python
-!zip -j page_sorter.zip models/page_sorter/* evals/results/page_sorter.json
+!zip -j page_sorter.zip models/page_sorter/*
 from google.colab import files
 files.download("page_sorter.zip")
 ```
 
-3. Unzip into `~/packet-firewall/models/page_sorter/` on your Mac (`models/` is not committed), and move `page_sorter.json` from the zip's report card into `evals/results/` only if it is the full run (it says `"smoke_run": false`).
+3. On your Mac, unzip into `~/packet-firewall/models/page_sorter/` (`models/` is not committed). The zip holds three files:
+   - `page_sorter.onnx`: the model
+   - `page_sorter.json`: labels and input size, read by the library
+   - `page_sorter_metrics.json`: the report card. Copy it to `evals/results/page_sorter.json` to commit it, but only if it says `"smoke_run": false`.
 
 The script prints one line per epoch and a final report card comparing the model with two baselines: always guessing the most common page type, and treating every page as its own document.
