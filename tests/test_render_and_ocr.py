@@ -46,3 +46,31 @@ def test_ocr_finds_ids_inside_their_true_boxes(clean_packet):
             if b.x1 <= (w.x1 + w.x2) / 2 <= b.x2 and b.y1 <= (w.y1 + w.y2) / 2 <= b.y2
         ]
         assert norm(f.rendered_text) in norm("".join(w.text for w in inside)), name
+
+
+@pytest.mark.ocr
+@pytest.mark.parametrize("turn", [90, 180])
+def test_turned_page_is_read_upright_and_boxes_land_on_the_received_page(turn):
+    from packet_verifier.ocr import OcrEngine, read_page
+
+    packet = build_packet(DatasetSplit.CLASSIFIER_VAL, 6, Options(levels=["clean"]))
+    doc = next(d for d in packet.truth.documents if d.doc_type == "insurance_claim_form")
+    page_no = doc.pages[0].page_number
+    turned = packet.pages[page_no - 1].transpose(
+        {90: Image.Transpose.ROTATE_90, 180: Image.Transpose.ROTATE_180}[turn]
+    )
+    words = read_page(OcrEngine(), turned, page_no, rotation_deg=turn)
+    f = next(f for f in doc.fields if f.field_name == "claim_number")
+    target = "".join(c for c in f.rendered_text.lower() if c.isalnum())
+    hits = [w for w in words if target in "".join(c for c in w.text.lower() if c.isalnum())]
+    assert hits, "claim number not read"
+    # the clean box, turned the same way, must contain the word's centre
+    (x0, y0), (x1, y1) = (f.bbox.x1, f.bbox.y1), (f.bbox.x2, f.bbox.y2)
+    if turn == 90:  # (x, y) -> (y, 1 - x)
+        x0, y0, x1, y1 = y0, 1 - x1, y1, 1 - x0
+    else:
+        x0, y0, x1, y1 = 1 - x1, 1 - y1, 1 - x0, 1 - y0
+    w = hits[0]
+    assert (
+        x0 - 0.01 <= (w.x1 + w.x2) / 2 <= x1 + 0.01 and y0 - 0.01 <= (w.y1 + w.y2) / 2 <= y1 + 0.01
+    )
