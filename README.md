@@ -27,7 +27,7 @@ All test data is synthetic. A generator draws fake tow claim packets (tow slip, 
 | 4. Agent Firewall | Dec 27–28 | Planned |
 | 5. MCP server, web sandbox, launch | Dec 29–31 | Planned |
 
-First measurement: local OCR finds 99% of values inside their true box on clean pages, but only 15% on pages turned 90° or 270° ([`evals/results/ocr_recall.json`](evals/results/ocr_recall.json)). Page orientation therefore has to be fixed before OCR. No other results exist yet, and none will be published until they are measured.
+First measurements ([`evals/results/ocr_recall.json`](evals/results/ocr_recall.json), synthetic pages): local OCR finds 99% of values inside their true box on clean pages and 56% on damaged ones. Turning damaged pages upright before OCR raises that to 66%. On clean pages a quarter turn alone barely matters (97% as received, 99% upright), so heavy blur and fax noise do most of the damage. No other results exist yet, and none will be published until they are measured.
 
 ## Built with
 

@@ -1,29 +1,43 @@
 {
  "what": "RapidOCR 3.x word boxes on synthetic tow claim pages (calibrator_val split)",
- "packets": 6,
- "seconds": 55,
- "clean_run": {
-  "false": {
-   "fields": 535,
-   "in_box": 0.991,
-   "on_page": 0.993
-  }
- },
- "damaged_run": {
-  "true": {
-   "fields": 535,
-   "in_box": 0.693,
-   "on_page": 0.789
+ "fixed_run_note": "turned upright using the TRUE rotation; skew estimated by pre-flight",
+ "packets": 4,
+ "seconds": 87,
+ "overall": {
+  "clean": {
+   "fields": 367,
+   "in_box": 0.986,
+   "on_page": 0.989
+  },
+  "damaged": {
+   "fields": 367,
+   "in_box": 0.559,
+   "on_page": 0.695
+  },
+  "fixed": {
+   "fields": 367,
+   "in_box": 0.659,
+   "on_page": 0.755
+  },
+  "turned": {
+   "fields": 367,
+   "in_box": 0.967,
+   "on_page": 0.978
+  },
+  "turned_fixed": {
+   "fields": 367,
+   "in_box": 0.986,
+   "on_page": 0.989
   }
  },
  "damaged_by_group": {
   "heavy damage, upright": {
-   "fields": 179,
-   "in_box": 0.899,
-   "on_page": 0.916
+   "fields": 85,
+   "in_box": 0.812,
+   "on_page": 0.835
   },
   "light damage, upright": {
-   "fields": 150,
+   "fields": 82,
    "in_box": 1.0,
    "on_page": 1.0
   },
@@ -33,52 +47,120 @@
    "on_page": 0.333
   },
   "upside down": {
-   "fields": 134,
-   "in_box": 0.366,
-   "on_page": 0.627
+   "fields": 128,
+   "in_box": 0.336,
+   "on_page": 0.609
+  }
+ },
+ "fixed_by_group": {
+  "heavy damage, upright": {
+   "fields": 85,
+   "in_box": 0.8,
+   "on_page": 0.824
+  },
+  "light damage, upright": {
+   "fields": 82,
+   "in_box": 1.0,
+   "on_page": 1.0
+  },
+  "turned 90/270": {
+   "fields": 72,
+   "in_box": 0.125,
+   "on_page": 0.125
+  },
+  "upside down": {
+   "fields": 128,
+   "in_box": 0.648,
+   "on_page": 0.906
+  }
+ },
+ "turn_only_as_received": {
+  "turned 90/270": {
+   "fields": 190,
+   "in_box": 0.968,
+   "on_page": 0.968
+  },
+  "upside down": {
+   "fields": 177,
+   "in_box": 0.966,
+   "on_page": 0.989
+  }
+ },
+ "turn_only_fixed": {
+  "turned 90/270": {
+   "fields": 190,
+   "in_box": 0.979,
+   "on_page": 0.984
+  },
+  "upside down": {
+   "fields": 177,
+   "in_box": 0.994,
+   "on_page": 0.994
   }
  },
  "damaged_by_field_type": {
   "date": {
-   "fields": 43,
-   "in_box": 0.907,
-   "on_page": 0.907
+   "fields": 29,
+   "in_box": 0.862,
+   "on_page": 0.862
   },
   "id_number": {
-   "fields": 69,
-   "in_box": 0.826,
-   "on_page": 0.826
+   "fields": 47,
+   "in_box": 0.766,
+   "on_page": 0.766
   },
   "money": {
-   "fields": 199,
-   "in_box": 0.673,
-   "on_page": 0.714
+   "fields": 137,
+   "in_box": 0.526,
+   "on_page": 0.584
   },
   "text": {
-   "fields": 224,
-   "in_box": 0.629,
-   "on_page": 0.821
+   "fields": 154,
+   "in_box": 0.468,
+   "on_page": 0.74
+  }
+ },
+ "fixed_by_field_type": {
+  "date": {
+   "fields": 29,
+   "in_box": 0.862,
+   "on_page": 0.862
+  },
+  "id_number": {
+   "fields": 47,
+   "in_box": 0.723,
+   "on_page": 0.723
+  },
+  "money": {
+   "fields": 137,
+   "in_box": 0.723,
+   "on_page": 0.766
+  },
+  "text": {
+   "fields": 154,
+   "in_box": 0.545,
+   "on_page": 0.734
   }
  },
  "clean_by_field_type": {
   "date": {
-   "fields": 43,
+   "fields": 29,
    "in_box": 1.0,
    "on_page": 1.0
   },
   "id_number": {
-   "fields": 69,
-   "in_box": 0.942,
-   "on_page": 0.942
+   "fields": 47,
+   "in_box": 0.915,
+   "on_page": 0.915
   },
   "money": {
-   "fields": 199,
+   "fields": 137,
    "in_box": 1.0,
    "on_page": 1.0
   },
   "text": {
-   "fields": 224,
-   "in_box": 0.996,
+   "fields": 154,
+   "in_box": 0.994,
    "on_page": 1.0
   }
  }

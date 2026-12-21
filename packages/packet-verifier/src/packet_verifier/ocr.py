@@ -69,6 +69,44 @@ class OcrEngine:
         return words
 
 
+def read_page(
+    engine: OcrEngine,
+    image: Image.Image,
+    page_number: int,
+    rotation_deg: int = 0,
+    deskew: bool = True,
+) -> list[OcrWord]:
+    """OCR an upright, levelled copy of the page, with boxes mapped back to the page as received."""
+    from packet_verifier.preflight import prepare
+
+    prepared = prepare(image, rotation_deg=rotation_deg, deskew=deskew)
+    if not prepared.rotation_deg and not prepared.skew_deg:
+        return engine.read(image, page_number)
+    pw, ph = prepared.image.size
+    ow, oh = prepared.original_size
+    out = []
+    for w in engine.read(prepared.image, page_number):
+        corners = [
+            prepared.to_original(x * pw, y * ph)
+            for x, y in ((w.x1, w.y1), (w.x2, w.y1), (w.x2, w.y2), (w.x1, w.y2))
+        ]
+        xs, ys = [c[0] for c in corners], [c[1] for c in corners]
+        out.append(
+            OcrWord(
+                word_id=w.word_id,
+                page_number=page_number,
+                text=w.text,
+                confidence=w.confidence,
+                x1=max(0.0, min(xs) / ow),
+                y1=max(0.0, min(ys) / oh),
+                x2=min(1.0, max(xs) / ow),
+                y2=min(1.0, max(ys) / oh),
+                line_index=w.line_index,
+            )
+        )
+    return out
+
+
 def _merge_characters(pieces):
     """RapidOCR splits Latin text into words, but can return single characters. Join a run of
     touching single characters into one word so IDs like 'CLM-12345678' stay whole."""
