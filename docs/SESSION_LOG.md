@@ -25,7 +25,7 @@ Newest entry first. Every session ends with one.
 
 **Files changed:** `packet_verifier/rules/` (new), `packet_verifier/domains/tow_claim_rules.py`, `packet_verifier/preflight.py`, `packet_verifier/ocr.py`, `packet_verifier/page_sorter.py`, `evals/training/train_sorter.py`, `evals/synthetic_packets/ocr_recall.py`, `evals/results/ocr_recall.json`, `docs/COLAB_PAGE_SORTER.md`, `docs/decisions.md` (D-012, D-013), `docs/PLAN.md`, `README.md`, `.gitignore`, and tests for each.
 
-**Tests:** 220 passing; ruff clean.
+**Tests:** 227 passing; ruff clean.
 
 **Waiting on you:** run the page sorter training on Colab (about 25 minutes) and bring back the zip.
 
