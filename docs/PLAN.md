@@ -2,7 +2,7 @@
 
 This replaces the schedule in `HOW_THEY_WORK_TOGETHER.md` section 5 (D-007). It also adds a real-world test set, which `PACKET_VERIFIER.md` section 8 had left for later (D-008). Everything else in those documents still wins.
 
-Claude Code writes the code. The user reviews, approves each phase, and runs the GPU jobs on Colab or Kaggle.
+Each phase is reviewed and approved before the next one starts. GPU jobs run on Colab or Kaggle.
 
 ## What we reuse and what we build
 
